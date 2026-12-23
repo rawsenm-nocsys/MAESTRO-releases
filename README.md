@@ -25,8 +25,8 @@ By [Nocturne Systems](https://nocturnesys.com)
 | | |
 |---|---|
 | **Plan** | Waypoints, survey grids, orbits, corridors, and facades on a 2D or 3D map, with terrain-aware altitudes, geofences, and camera footprint and overlap |
-| **Check** | Ten pre-flight checks, flight time and battery estimates, and a 3D simulation of the whole mission before anything leaves the ground |
-| **Link** | Connect with a USB telemetry radio, a flight controller cable, Bluetooth, or Wi-Fi. Radios are detected automatically |
+| **Check** | Pre-flight checks (terrain, battery, airspace, weather, and more), flight time and battery estimates, and a 3D simulation of the whole mission before anything leaves the ground |
+| **Link** | Connect with a USB telemetry radio, a flight controller cable, Bluetooth, or Wi-Fi. USB radios are detected automatically |
 | **Fly** | Live telemetry, mission progress, camera stills over long-range radio, and safety alerts. MAESTRO never overrides the flight controller |
 | **Fleet** | Split one survey across several vehicles, deconflict their paths, and command the whole fleet from one view |
 | **Debrief** | Flight logs with replay, onboard recordings played back in sync, and PDF mission and flight reports |
@@ -44,22 +44,22 @@ Works with ArduPilot (ArduCopter, ArduPlane, QuadPlane) and PX4 autopilots over 
 > [!NOTE]
 > Current builds are not yet code signed, so Windows SmartScreen may show **"Windows protected your PC"** the first time. Choose **More info**, then **Run anyway**. You can confirm the file is genuine with its checksum (below).
 
-**For IT teams:** install silently with `MAESTRO-Setup-<version>.exe /S`. Uninstall from **Settings > Apps**, or silently with `"%LOCALAPPDATA%\Programs\MAESTRO\Uninstall MAESTRO.exe" /S`.
+**For IT teams:** install silently with `MAESTRO-Setup-<version>.exe /S`. Uninstall from **Settings > Apps**, or silently with `"%LOCALAPPDATA%\MAESTRO\uninstall.exe" /S`.
 
 ## Updates
 
-MAESTRO keeps itself up to date. It checks this page shortly after it starts and every few hours, downloads new versions in the background (usually only the parts that changed), and installs them the next time you restart or quit. You can check by hand from **Help > Check for updates**, or turn automatic checks off in **Settings > About**.
+MAESTRO keeps itself up to date. It checks this page shortly after it starts and every few hours, downloads new versions in the background, and installs them the next time you restart or quit. You can check by hand from **Help > Check for updates**, or turn automatic checks off in **Preferences > About**.
 
-Your projects, settings, licenses, and add-ins are kept through every update, and also if you uninstall.
+Your projects, settings, and licenses are kept through every update, and also if you uninstall.
 
 ## System requirements
 
 | | |
 |---|---|
 | **Operating system** | Windows 10 or 11, 64-bit |
-| **Disk space** | About 350 MB |
+| **Disk space** | About 350 MB, or 1.5 GB with the AI Reports add-in |
 | **Graphics** | A GPU with WebGL 2 support is recommended for the 3D views |
-| **Internet** | For map imagery, updates, and license checks. Mission planning works offline |
+| **Internet** | For map imagery, updates, add-in downloads, and license checks. Mission planning works offline |
 | **Hardware (to fly)** | A MAVLink telemetry radio or a USB cable to the flight controller. A built-in simulator needs no hardware |
 
 macOS support is planned.
@@ -72,11 +72,11 @@ Every release includes `SHA256SUMS.txt`. In PowerShell, in the folder you downlo
 Get-FileHash .\MAESTRO-Setup-<version>.exe -Algorithm SHA256
 ```
 
-The hash must match the line for that file in `SHA256SUMS.txt`. Installed copies check every update's SHA-512 before installing it.
+The hash must match the line for that file in `SHA256SUMS.txt`. Installed copies check every update's signature before installing it.
 
 ## Privacy
 
-Checking for updates sends no information about you, your computer, or your license. Usage statistics are off unless you turn them on. Missions, logs, and recordings stay on your computer.
+Checking for updates sends no information about you, your computer, or your license. Usage statistics are off unless you turn them on. Missions, logs, and recordings stay on your computer unless you choose to share them or connect an online service.
 
 ## Licensing and support
 
